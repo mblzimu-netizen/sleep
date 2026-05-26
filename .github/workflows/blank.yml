@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Sleep Registry - Mandatory Rest Portal</title>
+    <style>
+        :root {
+            --primary-navy: #1E293B;
+            --alert-blue: #3B82F6;
+            --bg-light: #F8FAFC;
+            --card-border: #E2E8F0;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --success-green: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        header {
+            max-width: 800px;
+            margin: 20px auto 40px auto;
+            border-bottom: 2px solid var(--card-border);
+            padding-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            background-color: #EF4444;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--primary-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Countdown Grid */
+        .countdown-container {
+            background: var(--primary-navy);
+            color: white;
+            text-align: center;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .countdown-container h2 {
+            color: white;
+            justify-content: center;
+        }
+
+        #timer {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: monospace;
+            color: var(--alert-blue);
+            margin: 15px 0;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            font-size: 1rem;
+            background: var(--bg-light);
+        }
+
+        .btn {
+            background-color: var(--alert-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #2563EB;
+        }
+
+        /* Exemption Response Area */
+        #exemption-outcome {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .denied {
+            background-color: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+        }
+
+        /* Policy List */
+        .policy-list {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .policy-list li {
+            margin-bottom: 12px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1 style="font-size: 1.8rem; color: var(--primary-navy);">Department of Campus Wellness</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Official Compulsory Rest & Nap Registry Portal</p>
+        </div>
+        <span class="badge">POLICY ENFORCED</span>
+    </header>
+
+    <main>
+        <!-- Mandatory Countdown Module -->
+        <section class="countdown-container">
+            <h2>⚠️ MANDATORY MID-DAY LOCKDOWN COUNTDOWN</h2>
+            <p>Per Academic Regulation 404, all study tools must close when the countdown hits zero.</p>
+            <div id="timer">00:00:00</div>
+            <p id="status-text" style="color: var(--text-muted); font-weight: bold;">Next Mandatory Nap Period: Period 5 (13:00)</p>
+        </section>
+
+        <!-- Exemption Denier Panel -->
+        <section class="card">
+            <h2>📝 Daytime Nap Exemption Desk</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">
+                Do you have an urgent reason why you cannot participate in the mandatory school sleep period? Submit your petition below for immediate processing.
+            </p>
+            <form id="exemption-form">
+                <div class="form-group">
+                    <label for="student-id">Student Identification Number</label>
+                    <input type="text" id="student-id" placeholder="e.g. STU-9482" required>
+                </div>
+                <div class="form-group">
+                    <label for="excuse-type">Primary Reason for Request</label>
+                    <select id="excuse-type" required>
+                        <option value="">-- Select an excuse --</option>
+                        <option value="test">I have too much homework to study for</option>
+                        <option value="caffeine">I drank an energy drink at lunch</option>
+                        <option value="rested">I slept 10 hours last night</option>
+                        <option value="restless">My brain won't turn off</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Submit Petition For Review</button>
+            </form>
+            <div id="exemption-outcome" class="denied"></div>
+        </section>
+
+        <!-- Institutional Policies Panel -->
+        <section class="card">
+            <h2>📋 Standard Operating Procedures (SOP)</h2>
+            <ol class="policy-list">
+                <li><strong>Desk Clearing:</strong> At the designated siren sound, all textbooks, computers, and tablets must be placed inside lockers. Desks must be completely flat.</li>
+                <li><strong>Ambient Standards:</strong> Classroom blinds will be automatically lowered by centralized facility networks. Speaking above a whisper will result in a campus citation.</li>
+                <li><strong>Biometric Check:</strong> Smartwatches and fitness trackers will monitor heart rates to guarantee active resting cycles are achieved for optimal afternoon brain function.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Office of Academic Rest Infrastructure. All rights reserved. Non-compliance is punishable by extra nap loops.</p>
+    </footer>
+
+    <script>
+        // --- Simulated Countdown Logic ---
+        // Sets up a target countdown time for exactly 45 minutes from now to simulate school timers
+        let countdownDuration = 45 * 60; 
+
+        const timerDisplay = document.getElementById('timer');
+        
+        function updateTimer() {
+            let minutes = Math.floor(countdownDuration / 60);
+            let seconds = countdownDuration % 60;
+
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            seconds = seconds < 10 ? '0' + seconds : seconds;
+
+            timerDisplay.innerText = `00:${minutes}:${seconds}`;
+
+            if (countdownDuration > 0) {
+                countdownDuration--;
+            } else {
+                timerDisplay.innerText = "LOCKDOWN ACTIVE";
+                timerDisplay.style.color = "#10B981";
+                document.getElementById('status-text').innerText = "ALL CLASSROOMS ENGAGED IN REST MODE";
+            }
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- Ironclad Exemption Rejecter Logic ---
+        const form = document.getElementById('exemption-form');
+        const outcomeBox = document.getElementById('exemption-outcome');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('student-id').value;
+            const excuse = document.getElementById('excuse-type').value;
+            
+            let rejectionMessage = "";
+
+            switch(excuse) {
+                case "test":
+                    rejectionMessage = `Petition Denied for ${studentId}. Studying while sleep-deprived yields a 40% reduction in cognitive retention. Sleep is your current homework assignment.`;
+                    break;
+                case "caffeine":
+                    rejectionMessage = `Petition Denied for ${studentId}. Consuming stimulant liquids does not invalidate District Rule 404. Report to the dark room immediately for mitigation.`;
+                    break;
+                case "rested":
+                    rejectionMessage = `Petition Denied for ${studentId}. Previous nighttime sleep reserves do not excuse you from public health building standard protocols.`;
